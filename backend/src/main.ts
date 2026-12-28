@@ -1,8 +1,11 @@
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
 import express from 'express';
+import { initializeApp } from 'firebase-admin/app';
 import { onRequest } from 'firebase-functions/v2/https';
 import { AppModule } from './app.module.js';
+
+initializeApp();
 
 const server = express();
 let ready: Promise<unknown> | undefined;
