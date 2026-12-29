@@ -80,7 +80,7 @@ export function DeleteAccount({ user, onCancel }: { user: User; onCancel: () => 
         </label>
       )}
       {error && <p role="alert" className={ui.error}>{error}</p>}
-      <button className={ui.danger} disabled={pending}>
+      <button className={ui.primary} disabled={pending}>
         {pending ? 'Please wait…' : method === 'phone' && !confirmation ? 'Send code' : 'Delete forever'}
       </button>
       <button type="button" className={ui.secondary} disabled={pending} onClick={onCancel}>Cancel</button>

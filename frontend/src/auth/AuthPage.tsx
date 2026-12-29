@@ -17,7 +17,7 @@ import { ui } from './ui';
 type Mode = 'signIn' | 'signUp' | 'reset' | 'phone';
 
 const titles: Record<Mode, string> = {
-  signIn: 'Sign in',
+  signIn: 'Welcome back',
   signUp: 'Create account',
   reset: 'Reset password',
   phone: 'Sign in with SMS',
@@ -82,7 +82,7 @@ export function AuthPage() {
   }
 
   const submitLabel = {
-    signIn: 'Sign in',
+    signIn: 'Welcome back',
     signUp: 'Sign up',
     reset: 'Send reset link',
     phone: confirmation ? 'Confirm code' : 'Send code',
@@ -142,7 +142,7 @@ export function AuthPage() {
         <div className={`${ui.stack} mt-5 border-t border-line pt-5`}>
           <button type="button" className={ui.secondary} disabled={pending}
             onClick={() => run(() => signInWithPopup(auth, new GoogleAuthProvider()))}>
-            Continue with Google
+            <b className="mr-1.5 text-rose">G</b> Continue with Google
           </button>
           <button type="button" className={ui.secondary} onClick={() => switchMode('phone')}>
             Continue with phone
@@ -151,7 +151,7 @@ export function AuthPage() {
       )}
 
       <p className="mt-4 text-center text-muted">
-        {mode === 'signIn' ? 'New to Postline?' : 'Have an account?'}{' '}
+        {mode === 'signIn' ? 'New to Dwitter?' : 'Have an account?'}{' '}
         <button type="button" className={ui.link}
           onClick={() => switchMode(mode === 'signIn' ? 'signUp' : 'signIn')}>
           {mode === 'signIn' ? 'Create account' : 'Sign in'}
