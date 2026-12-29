@@ -11,7 +11,9 @@ const server = express();
 let ready: Promise<unknown> | undefined;
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
+  const app = await NestFactory.create(AppModule, new ExpressAdapter(server), {
+    bodyParser: false,
+  });
   app.setGlobalPrefix('api');
   await app.init();
 }
