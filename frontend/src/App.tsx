@@ -1,7 +1,7 @@
 import { useAuth } from './auth/AuthContext';
 import { AuthLayout } from './auth/AuthLayout';
 import { AuthPage } from './auth/AuthPage';
-import { Account } from './auth/Account';
+import { ProfilePage } from './profile/ProfilePage';
 import { VerifyEmail } from './auth/VerifyEmail';
 
 export default function App() {
@@ -12,15 +12,7 @@ export default function App() {
   const unverified =
     user && !user.emailVerified && user.providerData.some((p) => p.providerId === 'password');
 
-  return (
-    <AuthLayout>
-      {!user ? (
-        <AuthPage />
-      ) : unverified ? (
-        <VerifyEmail user={user} />
-      ) : (
-        <Account user={user} />
-      )}
-    </AuthLayout>
-  );
+  if (user && !unverified) return <ProfilePage user={user} />;
+
+  return <AuthLayout>{user ? <VerifyEmail user={user} /> : <AuthPage />}</AuthLayout>;
 }
