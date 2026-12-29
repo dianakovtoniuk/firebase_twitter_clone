@@ -3,6 +3,8 @@ import { AccountController } from './account.controller.js';
 import type { AuthRequest } from './auth.guard.js';
 
 const deleteUser = vi.hoisted(() => vi.fn());
+vi.mock('firebase-admin/firestore', () => ({ getFirestore: () => ({ doc: () => ({ delete: vi.fn() }) }) }));
+vi.mock('firebase-admin/storage', () => ({ getStorage: () => ({ bucket: () => ({ deleteFiles: vi.fn() }) }) }));
 vi.mock('firebase-admin/auth', () => ({ getAuth: () => ({ deleteUser }) }));
 
 const request = (age: number) =>
