@@ -3,6 +3,7 @@ import { signOut, type User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { DeleteAccount } from '../auth/DeleteAccount';
 import { ui } from '../auth/ui';
+import { ProfileForm } from './ProfileForm';
 
 const card = 'rounded-3xl border border-line bg-field p-6';
 
@@ -18,7 +19,7 @@ export function ProfilePage({ user }: { user: User }) {
       <main className="mx-auto flex max-w-xl flex-col gap-5 px-4 py-8">
         <section className={card}>
           <h1 className={ui.title}>Your profile</h1>
-          <p>Signed in as {user.displayName ?? user.email ?? user.phoneNumber}.</p>
+          <ProfileForm user={user} />
         </section>
         <section className={card}>
           {deleting ? (
