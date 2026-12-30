@@ -3,6 +3,7 @@ import { signOut, type User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { DeleteAccount } from '../auth/DeleteAccount';
 import { ui } from '../auth/ui';
+import { PostForm } from '../posts/PostForm';
 import { PasswordForm } from './PasswordForm';
 import { ProfileForm } from './ProfileForm';
 
@@ -22,6 +23,10 @@ export function ProfilePage({ user }: { user: User }) {
         <section className={card}>
           <h1 className={ui.title}>Your profile</h1>
           <ProfileForm user={user} />
+        </section>
+        <section className={card}>
+          <h2 className={ui.title}>New post</h2>
+          <PostForm uid={user.uid} />
         </section>
         {hasPassword && (
           <section className={card}>
