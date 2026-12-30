@@ -4,6 +4,7 @@ import { AuthPage } from './auth/AuthPage';
 import { useRoute } from './lib/useRoute';
 import { Shell } from './Shell';
 import { UserPage } from './profile/UserPage';
+import { FeedPage } from './posts/FeedPage';
 import { ProfilePage } from './profile/ProfilePage';
 import { VerifyEmail } from './auth/VerifyEmail';
 
@@ -20,7 +21,7 @@ export default function App() {
     const other = route.startsWith('/u/') ? route.slice(3) : null;
     return (
       <Shell>
-        {other ? <UserPage key={other} id={encodeURIComponent(other)} uid={user.uid} /> : <ProfilePage user={user} />}
+        {other ? <UserPage key={other} id={encodeURIComponent(other)} uid={user.uid} /> : route === '/me' ? <ProfilePage user={user} /> : <FeedPage uid={user.uid} />}
       </Shell>
     );
   }
