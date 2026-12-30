@@ -17,7 +17,10 @@ export class AccountController {
     }
     // Data first: if this fails, the account still exists and the user can retry
     await getStorage().bucket().deleteFiles({ prefix: `users/${user.uid}/` });
-    await getFirestore().doc(`users/${user.uid}`).delete();
+    const db = getFirestore();
+    const posts = await db.collection('posts').where('authorId', '==', user.uid).get();
+    await Promise.all(posts.docs.map((doc) => db.recursiveDelete(doc.ref)));
+    await db.doc(`users/${user.uid}`).delete();
     await getAuth().deleteUser(user.uid);
   }
 }

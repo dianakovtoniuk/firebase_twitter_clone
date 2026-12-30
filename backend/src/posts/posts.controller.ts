@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard, type AuthRequest } from '../auth/auth.guard.js';
 import { VerifiedGuard } from '../common/verified.guard.js';
 import { parsePost } from './post.validation.js';
@@ -23,5 +23,16 @@ export class PostsController {
   @Get(':id')
   get(@Param('id') id: string) {
     return this.posts.get(id);
+  }
+
+  @Put(':id')
+  update(@Req() { user }: AuthRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.posts.update(id, user.uid, parsePost(body, user.uid));
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  remove(@Req() { user }: AuthRequest, @Param('id') id: string) {
+    return this.posts.remove(id, user.uid);
   }
 }
