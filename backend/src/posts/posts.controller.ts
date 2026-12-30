@@ -1,0 +1,27 @@
+import { Body, Controller, Get, Param, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { AuthGuard, type AuthRequest } from '../auth/auth.guard.js';
+import { VerifiedGuard } from '../common/verified.guard.js';
+import { parsePost } from './post.validation.js';
+import { PostsService } from './posts.service.js';
+
+@Controller('posts')
+@UseGuards(AuthGuard, VerifiedGuard)
+export class PostsController {
+  constructor(private readonly posts: PostsService) {}
+
+  @Post()
+  create(@Req() { user }: AuthRequest, @Body() body: unknown) {
+    return this.posts.create(user.uid, parsePost(body, user.uid));
+  }
+
+  // GET /posts?author=uid, without the parameter returns my posts
+  @Get()
+  list(@Req() { user }: AuthRequest, @Query('author') author?: string) {
+    return this.posts.byAuthor(typeof author === 'string' && author ? author : user.uid);
+  }
+
+  @Get(':id')
+  get(@Param('id') id: string) {
+    return this.posts.get(id);
+  }
+}
