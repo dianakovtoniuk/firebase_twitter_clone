@@ -1,6 +1,7 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { getFirestore } from 'firebase-admin/firestore';
+import { ForbiddenException, BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { getFirestore, type Query } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
+import { findAuthors } from '../common/authors.js';
 import { storagePath } from '../common/storage-url.js';
 import type { PostInput } from './post.validation.js';
 
@@ -34,9 +35,25 @@ export class PostsService {
     return { id: doc.id, ...doc.data() } as Post;
   }
 
-  async byAuthor(authorId: string): Promise<Post[]> {
-    const result = await this.posts.where('authorId', '==', authorId).orderBy('createdAt', 'desc').limit(50).get();
-    return result.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as Post);
+  byAuthor(authorId: string, cursor?: string) {
+    return this.page(this.posts.where('authorId', '==', authorId).orderBy('createdAt', 'desc'), cursor);
+  }
+
+  // Cursor pagination: the cursor is the id of the last post on the previous page
+  private async page(query: Query, cursor?: string, size = 10) {
+    if (cursor) {
+      const last = /^\w+$/.test(cursor) ? await this.posts.doc(cursor).get() : null;
+      if (!last?.exists) throw new BadRequestException('Invalid cursor');
+      query = query.startAfter(last);
+    }
+    // One extra document tells whether there is a next page
+    const { docs } = await query.limit(size + 1).get();
+    const posts = docs.slice(0, size).map((doc) => ({ id: doc.id, ...doc.data() }) as Post);
+    const authors = posts.length ? await findAuthors(posts.map((p) => p.authorId)) : new Map();
+    return {
+      items: posts.map((post) => ({ ...post, author: authors.get(post.authorId) ?? null })),
+      nextCursor: docs.length > size ? posts.at(-1)!.id : null,
+    };
   }
 
   async update(id: string, uid: string, input: PostInput): Promise<Post> {

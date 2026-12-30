@@ -10,5 +10,5 @@ export async function api<T>(path: string, options: { method?: string; body?: un
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-  return response.json() as Promise<T>;
+  return (response.status === 204 ? undefined : await response.json()) as T;
 }

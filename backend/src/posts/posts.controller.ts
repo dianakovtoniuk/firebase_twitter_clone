@@ -16,8 +16,8 @@ export class PostsController {
 
   // GET /posts?author=uid, without the parameter returns my posts
   @Get()
-  list(@Req() { user }: AuthRequest, @Query('author') author?: string) {
-    return this.posts.byAuthor(typeof author === 'string' && author ? author : user.uid);
+  list(@Req() { user }: AuthRequest, @Query('author') author?: string, @Query('cursor') cursor?: string) {
+    return this.posts.byAuthor(typeof author === 'string' && author ? author : user.uid, cursor);
   }
 
   @Get(':id')

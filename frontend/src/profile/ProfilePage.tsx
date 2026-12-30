@@ -3,6 +3,7 @@ import { signOut, type User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { DeleteAccount } from '../auth/DeleteAccount';
 import { ui } from '../auth/ui';
+import { PostList } from '../posts/PostList';
 import { PostForm } from '../posts/PostForm';
 import { PasswordForm } from './PasswordForm';
 import { ProfileForm } from './ProfileForm';
@@ -11,6 +12,7 @@ const card = 'rounded-3xl border border-line bg-field p-6';
 
 export function ProfilePage({ user }: { user: User }) {
   const [deleting, setDeleting] = useState(false);
+  const [version, setVersion] = useState(0);
   const hasPassword = user.providerData.some((p) => p.providerId === 'password');
 
   return (
@@ -26,8 +28,10 @@ export function ProfilePage({ user }: { user: User }) {
         </section>
         <section className={card}>
           <h2 className={ui.title}>New post</h2>
-          <PostForm uid={user.uid} />
+          <PostForm uid={user.uid} onSaved={() => setVersion((v) => v + 1)} />
         </section>
+        <h2 className="font-display text-xl font-semibold">My posts</h2>
+        <PostList key={version} path="/posts" uid={user.uid} />
         {hasPassword && (
           <section className={card}>
             <h2 className={ui.title}>Change password</h2>
