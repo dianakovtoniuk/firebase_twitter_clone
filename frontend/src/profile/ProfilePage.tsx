@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { signOut, type User } from 'firebase/auth';
-import { auth } from '../lib/firebase';
+import type { User } from 'firebase/auth';
 import { DeleteAccount } from '../auth/DeleteAccount';
 import { ui } from '../auth/ui';
 import { PostList } from '../posts/PostList';
@@ -17,12 +16,7 @@ export function ProfilePage({ user }: { user: User }) {
 
   return (
     <>
-      <header className="flex items-center justify-between bg-[#3b0a24] px-5 py-4 text-[#fff0f5]">
-        <strong className="font-display text-xl text-[#ff8fbc]">Dwitter</strong>
-        <button className="font-bold" onClick={() => signOut(auth)}>Log out</button>
-      </header>
-      <main className="mx-auto flex max-w-xl flex-col gap-5 px-4 py-8">
-        <section className={card}>
+              <section className={card}>
           <h1 className={ui.title}>Your profile</h1>
           <ProfileForm user={user} />
         </section>
@@ -45,7 +39,6 @@ export function ProfilePage({ user }: { user: User }) {
             <button className={ui.link} onClick={() => setDeleting(true)}>Delete my account</button>
           )}
         </section>
-      </main>
     </>
   );
 }
