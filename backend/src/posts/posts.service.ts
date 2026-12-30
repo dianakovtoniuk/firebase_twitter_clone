@@ -25,7 +25,9 @@ export class PostsService {
     const ref = this.posts.doc();
     const now = Date.now();
     const post = { ...input, authorId, createdAt: now, updatedAt: now, likeCount: 0, dislikeCount: 0, commentCount: 0 };
-    await ref.set(post);
+    // Feed ranking: newer days first, then the most liked and commented within a day
+    const rank = { day: Math.floor(now / 86_400_000), score: 0 };
+    await ref.set({ ...post, ...rank });
     return { id: ref.id, ...post };
   }
 
@@ -37,6 +39,11 @@ export class PostsService {
 
   byAuthor(authorId: string, cursor?: string) {
     return this.page(this.posts.where('authorId', '==', authorId).orderBy('createdAt', 'desc'), cursor);
+  }
+
+  feed(cursor?: string) {
+    const query = this.posts.orderBy('day', 'desc').orderBy('score', 'desc').orderBy('createdAt', 'desc');
+    return this.page(query, cursor);
   }
 
   // Cursor pagination: the cursor is the id of the last post on the previous page

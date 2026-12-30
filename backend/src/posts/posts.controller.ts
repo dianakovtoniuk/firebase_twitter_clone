@@ -20,6 +20,11 @@ export class PostsController {
     return this.posts.byAuthor(typeof author === 'string' && author ? author : user.uid, cursor);
   }
 
+  @Get('feed')
+  feed(@Query('cursor') cursor?: string) {
+    return this.posts.feed(cursor);
+  }
+
   @Get(':id')
   get(@Param('id') id: string) {
     return this.posts.get(id);
